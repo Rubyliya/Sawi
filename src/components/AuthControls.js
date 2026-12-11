@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import {
+  ActivityIndicator,
   Pressable,
   StyleSheet,
   Text,
   TextInput,
-  TextInputProps,
   View,
 } from 'react-native';
-import type { SvgProps } from 'react-native-svg';
-
-import { AuthColors, ColorMode, fonts } from '../theme';
+import { useTranslation } from 'react-i18next';
+import { fonts } from '../theme';
+import EyeIcon from '../assets/auth/eye.svg';
 import EyeSlashIcon from '../assets/auth/eye-slash.svg';
 import CheckLight from '../assets/auth/check-light.svg';
 import CheckDark from '../assets/auth/check-dark.svg';
@@ -18,32 +18,17 @@ import DividerRightLight from '../assets/auth/divider-right-light.svg';
 import DividerLeftDark from '../assets/auth/divider-left-dark.svg';
 import DividerRightDark from '../assets/auth/divider-right-dark.svg';
 import GoogleIcon from '../assets/auth/google.svg';
-
-export type IconSpec = {
-  Icon: React.FC<SvgProps>;
-  width: number;
-  height: number;
-};
-
-/* ---------------------------------------------------------------- Input */
-
-type InputFieldProps = Omit<TextInputProps, 'style'> & {
-  label: string;
-  icon: IconSpec;
-  colors: AuthColors;
-  password?: boolean;
-};
-
 export function InputField({
   label,
   icon,
   colors,
   password,
+  hasError = false,
   ...inputProps
-}: InputFieldProps) {
+}) {
   const [hidden, setHidden] = useState(true);
+  const { t } = useTranslation();
   const { Icon } = icon;
-
   return (
     <View style={styles.field}>
       <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
@@ -51,7 +36,9 @@ export function InputField({
         style={[
           styles.inputBox,
           { backgroundColor: colors.inputBg, borderColor: colors.inputBorder },
-        ]}>
+          hasError && styles.inputBoxError,
+        ]}
+      >
         <View style={styles.iconSlot}>
           <Icon width={icon.width} height={icon.height} />
         </View>
@@ -67,28 +54,21 @@ export function InputField({
             onPress={() => setHidden(h => !h)}
             hitSlop={12}
             accessibilityRole="button"
-            accessibilityLabel={hidden ? 'Show password' : 'Hide password'}
-            style={!hidden && styles.revealed}>
-            <EyeSlashIcon width={18} height={18} />
+            accessibilityLabel={
+              hidden ? t('auth.showPassword') : t('auth.hidePassword')
+            }
+          >
+            {hidden ? (
+              <EyeSlashIcon width={18} height={18} />
+            ) : (
+              <EyeIcon width={18} height={18} />
+            )}
           </Pressable>
         )}
       </View>
     </View>
   );
 }
-
-/* ------------------------------------------------------------- Checkbox */
-
-type CheckboxProps = {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-  mode: ColorMode;
-  colors: AuthColors;
-  children: React.ReactNode;
-  gap: number;
-  accessibilityLabel: string;
-};
-
 export function Checkbox({
   checked,
   onChange,
@@ -97,7 +77,7 @@ export function Checkbox({
   children,
   gap,
   accessibilityLabel,
-}: CheckboxProps) {
+}) {
   const Check = mode === 'dark' ? CheckDark : CheckLight;
   return (
     <View style={[styles.checkRow, { gap }]}>
@@ -107,7 +87,8 @@ export function Checkbox({
         accessibilityRole="checkbox"
         accessibilityState={{ checked }}
         accessibilityLabel={accessibilityLabel}
-        style={styles.checkHit}>
+        style={styles.checkHit}
+      >
         <View
           style={[
             styles.checkBox,
@@ -122,74 +103,87 @@ export function Checkbox({
     </View>
   );
 }
-
 /* -------------------------------------------------------------- Buttons */
-
 export function PrimaryButton({
   label,
   onPress,
   colors,
-}: {
-  label: string;
-  onPress?: () => void;
-  colors: AuthColors;
+  loading = false,
+  disabled = false,
 }) {
+  const isDisabled = disabled || loading;
   return (
     <Pressable
       onPress={onPress}
+      disabled={isDisabled}
       accessibilityRole="button"
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: colors.primaryBg, opacity: pressed ? 0.85 : 1 },
-      ]}>
-      <Text style={[styles.buttonText, { color: colors.primaryText }]}>
-        {label}
-      </Text>
+        {
+          backgroundColor: colors.primaryBg,
+          opacity: isDisabled ? 0.65 : pressed ? 0.85 : 1,
+        },
+      ]}
+    >
+      {loading ? (
+        <ActivityIndicator color={colors.primaryText} />
+      ) : (
+        <Text style={[styles.buttonText, { color: colors.primaryText }]}>
+          {label}
+        </Text>
+      )}
     </Pressable>
   );
 }
-
 function SocialButton({
   label,
   icon: Icon,
   onPress,
   colors,
-}: {
-  label: string;
-  icon: React.FC<SvgProps>;
-  onPress?: () => void;
-  colors: AuthColors;
+  loading = false,
+  disabled = false,
 }) {
+  const isDisabled = disabled || loading;
   return (
     <Pressable
       onPress={onPress}
+      disabled={isDisabled}
       accessibilityRole="button"
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
       style={({ pressed }) => [
         styles.button,
         styles.socialButton,
-        { borderColor: colors.outline, opacity: pressed ? 0.7 : 1 },
-      ]}>
-      <Icon width={20} height={20} />
-      <Text style={[styles.buttonText, { color: colors.text }]}>{label}</Text>
+        {
+          borderColor: colors.outline,
+          opacity: isDisabled ? 0.65 : pressed ? 0.7 : 1,
+        },
+      ]}
+    >
+      {loading ? (
+        <ActivityIndicator color={colors.text} />
+      ) : (
+        <>
+          <Icon width={20} height={20} />
+          <Text style={[styles.buttonText, { color: colors.text }]}>
+            {label}
+          </Text>
+        </>
+      )}
     </Pressable>
   );
 }
-
 /* -------------------------------------------------- Divider + socials */
-
 export function SocialLogin({
   mode,
   colors,
   AppleIcon,
   onGoogle,
   onApple,
-}: {
-  mode: ColorMode;
-  colors: AuthColors;
-  AppleIcon: React.FC<SvgProps>;
-  onGoogle?: () => void;
-  onApple?: () => void;
+  googleLoading = false,
+  disabled = false,
 }) {
+  const { t } = useTranslation();
   const Left = mode === 'dark' ? DividerLeftDark : DividerLeftLight;
   const Right = mode === 'dark' ? DividerRightDark : DividerRightLight;
   return (
@@ -198,63 +192,56 @@ export function SocialLogin({
         <View style={styles.dividerSlot}>
           <Left width={0.99525} height={105} style={styles.rotateLeft} />
         </View>
-        <Text style={[styles.or, { color: colors.text }]}>Or</Text>
+        <Text style={[styles.or, { color: colors.text }]}>
+          {t('common.or')}
+        </Text>
         <View style={styles.dividerSlot}>
           <Right width={0.99525} height={105} style={styles.rotateRight} />
         </View>
       </View>
       <View style={styles.socialButtons}>
         <SocialButton
-          label="Continue With Google"
+          label={t('auth.continueWithGoogle')}
           icon={GoogleIcon}
           onPress={onGoogle}
           colors={colors}
+          loading={googleLoading}
+          disabled={disabled}
         />
         <SocialButton
-          label="Continue With Apple"
+          label={t('auth.continueWithApple')}
           icon={AppleIcon}
           onPress={onApple}
           colors={colors}
+          disabled={disabled}
         />
       </View>
     </View>
   );
 }
-
 /* --------------------------------------------------------------- Footer */
-
-export function FooterPrompt({
-  prompt,
-  action,
-  onPress,
-  colors,
-}: {
-  prompt: string;
-  action: string;
-  onPress?: () => void;
-  colors: AuthColors;
-}) {
+export function FooterPrompt({ prompt, action, onPress, colors }) {
   return (
     <Text style={[styles.footer, { color: colors.text }]}>
       {prompt}{' '}
       <Text
         onPress={onPress}
         accessibilityRole="link"
-        style={[styles.underline, { color: colors.footerLink }]}>
+        style={[styles.underline, { color: colors.footerLink }]}
+      >
         {action}
       </Text>
     </Text>
   );
 }
-
 const styles = StyleSheet.create({
   field: {
     gap: 6,
   },
   label: {
     fontFamily: fonts.regular,
-    fontSize: 14,
-    lineHeight: 18,
+    fontSize: 15,
+    lineHeight: 20,
   },
   inputBox: {
     height: 44,
@@ -264,6 +251,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+  },
+  inputBoxError: {
+    borderColor: '#E57373',
   },
   iconSlot: {
     width: 18,
@@ -276,10 +266,7 @@ const styles = StyleSheet.create({
     height: '100%',
     paddingVertical: 0,
     fontFamily: fonts.regular,
-    fontSize: 12,
-  },
-  revealed: {
-    opacity: 0.45,
+    fontSize: 14,
   },
   checkRow: {
     flexDirection: 'row',
@@ -344,8 +331,8 @@ const styles = StyleSheet.create({
   },
   or: {
     fontFamily: fonts.body,
-    fontSize: 12,
-    lineHeight: 20.76,
+    fontSize: 14,
+    lineHeight: 22,
   },
   socialButtons: {
     alignSelf: 'stretch',
@@ -353,8 +340,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     fontFamily: fonts.regular,
-    fontSize: 14,
-    lineHeight: 18,
+    fontSize: 15,
+    lineHeight: 20,
     textAlign: 'center',
   },
   underline: {

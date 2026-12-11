@@ -1,5 +1,4 @@
 // Design tokens from the SAWI Figma file (light / dark modes).
-
 export const palette = {
   brand: '#46050D', // background/brand, button/bg (dark)
   gold: '#EAC271', // S - Alternative, button/bg (light)
@@ -10,16 +9,12 @@ export const palette = {
   white: '#FFFFFF',
   muted: '#505050',
 };
-
 export const fonts = {
   heading: 'Outfit-Medium', // H1 / Button
   regular: 'Outfit-Regular', // Input Tag / Input Data
   body: 'Jost-Regular', // Body 1
   bodyMedium: 'Jost-Medium',
 };
-
-export type ColorMode = 'light' | 'dark';
-
 // Semantic colors used by the auth (login / sign-up) screens.
 export const authColors = {
   light: {
@@ -53,5 +48,3 @@ export const authColors = {
     footerLink: palette.goldLight,
   },
 };
-
-export type AuthColors = (typeof authColors)['light'];

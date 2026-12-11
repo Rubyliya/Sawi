@@ -35,7 +35,11 @@
 		<true/>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>Sawi uses your location to detect your coordinates and fill in your profile address.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Sawi needs access to your photo library so you can upload a profile photo.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Sawi needs access to your camera so you can take a profile photo.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

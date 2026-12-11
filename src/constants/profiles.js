@@ -1,0 +1,261 @@
+const diningPhoto = require('../assets/onboarding/dining.png');
+const carPhoto = require('../assets/onboarding/car.png');
+const shopperPhoto = require('../assets/onboarding/shopper.png');
+const fallbackCarPhoto = require('../assets/car.png');
+
+export const DEFAULT_USER_LISTINGS = [
+  {
+    id: 'own-1',
+    title: 'Wall Shelves',
+    titleAr: 'رفوف حائط',
+    priceAmount: '400',
+    categoryLabel: 'Home & Living · Decor',
+    categoryLabelAr: 'المنزل والمعيشة · ديكور',
+    condition: 'used',
+    location: 'Downtown Dubai',
+    locationAr: 'وسط مدينة دبي',
+    description:
+      'Minimalist floating wooden wall shelves in great condition. Hardware included.',
+    descriptionAr:
+      'رفوف حائط خشبية عصرية بحالة ممتازة. تأتي مع جميع ملحقات التثبيت.',
+    photosCount: 4,
+    status: 'active',
+    image: {
+      uri: 'https://images.unsplash.com/photo-1513519245088-02929401503b?auto=format&fit=crop&w=600&q=80',
+    },
+    fallbackImage: diningPhoto,
+  },
+  {
+    id: 'own-2',
+    title: 'Desk Plants',
+    titleAr: 'نباتات مكتبية',
+    priceAmount: '390',
+    categoryLabel: 'Home & Living · Plants',
+    categoryLabelAr: 'المنزل والمعيشة · نباتات',
+    condition: 'new',
+    location: 'Downtown Dubai',
+    locationAr: 'وسط مدينة دبي',
+    description:
+      'Two indoor ceramic-potted desk plants, easy to care for and healthy.',
+    descriptionAr: 'نباتان مكتبيان في أصص خزفية، سهل العناية بهما وبحالة ممتازة.',
+    photosCount: 3,
+    status: 'active',
+    image: {
+      uri: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80',
+    },
+    fallbackImage: diningPhoto,
+  },
+  {
+    id: 'own-3',
+    title: 'Toyota Camry SE 2019',
+    titleAr: 'تويوتا كامري SE 2019',
+    priceAmount: '42,000',
+    categoryLabel: 'Cars · Used Cars',
+    categoryLabelAr: 'السيارات · سيارات مستعملة',
+    condition: 'used',
+    location: 'Downtown Dubai',
+    locationAr: 'وسط مدينة دبي',
+    description:
+      'Well-maintained Camry, single owner, full service history available. No accidents. Ready to drive — genuine reason for selling.',
+    descriptionAr:
+      'كامري بحالة ممتازة، مالك واحد، سجل صيانة كامل متوفر. بدون حوادث.',
+    photosCount: 8,
+    status: 'removed',
+    removalReason: 'Scam and Fraud',
+    removalReasonAr: 'الاحتيال والنصب',
+    image: carPhoto,
+    fallbackImage: fallbackCarPhoto,
+  },
+  {
+    id: 'own-4',
+    title: 'Designer Leather Tote',
+    titleAr: 'حقيبة جلدية فاخرة',
+    priceAmount: '3,400',
+    categoryLabel: 'Fashion · Bags',
+    categoryLabelAr: 'الأزياء · حقائب',
+    condition: 'used',
+    location: 'Dubai Marina',
+    locationAr: 'دبي مارينا',
+    description: 'Authentic leather tote bag, lightly used twice.',
+    descriptionAr: 'حقيبة جلدية أصلية، استخدام خفيف مرتين فقط.',
+    photosCount: 5,
+    status: 'sold',
+    image: shopperPhoto,
+    fallbackImage: shopperPhoto,
+  },
+];
+
+export const DEFAULT_REVIEWS = [
+  {
+    id: 'rev-1',
+    reviewerName: 'Sara M.',
+    reviewerNameAr: 'سارة م.',
+    timeAgo: '2 weeks ago',
+    timeAgoAr: 'منذ أسبوعين',
+    rating: 5,
+    itemTitle: 'Desk Lamp',
+    itemTitleAr: 'مصباح مكتب',
+    comment:
+      'Exactly as described and super easy to deal with. Met at the mall and it took five minutes.',
+    commentAr:
+      'مطابق تماماً للوصف والتعامل سهل جداً. التقينا في المول وانتهينا في خمس دقائق.',
+  },
+  {
+    id: 'rev-2',
+    reviewerName: 'Yousef A.',
+    reviewerNameAr: 'يوسف أ.',
+    timeAgo: '1 month ago',
+    timeAgoAr: 'منذ شهر',
+    rating: 5,
+    itemTitle: 'Wall Shelves',
+    itemTitleAr: 'رفوف حائط',
+    comment: 'Great condition, fair price. Replied fast and was on time.',
+    commentAr: 'حالة رائعة وسعر عادل. رد سريع والتزام بالموعد.',
+  },
+  {
+    id: 'rev-3',
+    reviewerName: 'Noor S.',
+    reviewerNameAr: 'نور س.',
+    timeAgo: '2 months ago',
+    timeAgoAr: 'منذ شهرين',
+    rating: 4,
+    itemTitle: 'Vintage Clock',
+    itemTitleAr: 'ساعة كلاسيكية',
+    comment: 'Smooth pickup and item works nicely.',
+    commentAr: 'استلام سلس والمنتج يعمل بشكل جيد.',
+  },
+];
+
+export const DEFAULT_RATING_BREAKDOWN = [
+  { stars: 5, count: 27 },
+  { stars: 4, count: 4 },
+  { stars: 3, count: 1 },
+  { stars: 2, count: 0 },
+  { stars: 1, count: 0 },
+];
+
+export const KNOWN_SELLERS = {
+  'ahmed-k': {
+    id: 'ahmed-k',
+    name: 'Ahmed K.',
+    nameAr: 'أحمد ك.',
+    location: 'Downtown Dubai',
+    locationAr: 'وسط مدينة دبي',
+    memberSince: 'Jan 2024',
+    memberSinceAr: 'يناير 2024',
+    rating: '4.8',
+    reviewsCount: 32,
+    listingsCount: 18,
+    responseRate: '96%',
+    responseTime: '<1hr',
+    responseTimeAr: '<1 ساعة',
+    avatarUrl: null,
+    reviews: DEFAULT_REVIEWS,
+    breakdown: DEFAULT_RATING_BREAKDOWN,
+  },
+  'sara-m': {
+    id: 'sara-m',
+    name: 'Sara M.',
+    nameAr: 'سارة م.',
+    location: 'Business Bay',
+    locationAr: 'الخليج التجاري',
+    memberSince: 'Mar 2024',
+    memberSinceAr: 'مارس 2024',
+    rating: '4.9',
+    reviewsCount: 19,
+    listingsCount: 9,
+    responseRate: '98%',
+    responseTime: '<30m',
+    responseTimeAr: '<30 د',
+    avatarUrl: null,
+    reviews: DEFAULT_REVIEWS.slice(0, 2),
+    breakdown: [
+      { stars: 5, count: 17 },
+      { stars: 4, count: 2 },
+      { stars: 3, count: 0 },
+      { stars: 2, count: 0 },
+      { stars: 1, count: 0 },
+    ],
+  },
+  'omar-r': {
+    id: 'omar-r',
+    name: 'Omar R.',
+    nameAr: 'عمر ر.',
+    location: 'Dubai Marina',
+    locationAr: 'دبي مارينا',
+    memberSince: 'Jun 2024',
+    memberSinceAr: 'يونيو 2024',
+    rating: '4.7',
+    reviewsCount: 11,
+    listingsCount: 6,
+    responseRate: '92%',
+    responseTime: '<2hr',
+    responseTimeAr: '<2 ساعة',
+    avatarUrl: null,
+    reviews: DEFAULT_REVIEWS.slice(1, 3),
+    breakdown: [
+      { stars: 5, count: 8 },
+      { stars: 4, count: 2 },
+      { stars: 3, count: 1 },
+      { stars: 2, count: 0 },
+      { stars: 1, count: 0 },
+    ],
+  },
+  'khalid-a': {
+    id: 'khalid-a',
+    name: 'Khalid A.',
+    nameAr: 'خالد أ.',
+    location: 'Palm Jumeirah',
+    locationAr: 'نخلة جميرا',
+    memberSince: 'Nov 2023',
+    memberSinceAr: 'نوفمبر 2023',
+    rating: '5.0',
+    reviewsCount: 8,
+    listingsCount: 4,
+    responseRate: '100%',
+    responseTime: '<1hr',
+    responseTimeAr: '<1 ساعة',
+    avatarUrl: null,
+    reviews: DEFAULT_REVIEWS.slice(0, 1),
+    breakdown: [
+      { stars: 5, count: 8 },
+      { stars: 4, count: 0 },
+      { stars: 3, count: 0 },
+      { stars: 2, count: 0 },
+      { stars: 1, count: 0 },
+    ],
+  },
+};
+
+export function resolveSellerProfile(sellerId, fallbackName, fallbackNameAr) {
+  if (sellerId && KNOWN_SELLERS[sellerId]) {
+    return KNOWN_SELLERS[sellerId];
+  }
+  const slug = String(fallbackName || 'seller')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-');
+  return {
+    id: sellerId || slug,
+    name: fallbackName || 'Seller',
+    nameAr: fallbackNameAr || fallbackName || 'البائع',
+    location: 'Downtown Dubai',
+    locationAr: 'وسط مدينة دبي',
+    memberSince: 'Jan 2024',
+    memberSinceAr: 'يناير 2024',
+    rating: '4.8',
+    reviewsCount: 0,
+    listingsCount: 0,
+    responseRate: '96%',
+    responseTime: '<1hr',
+    responseTimeAr: '<1 ساعة',
+    avatarUrl: null,
+    reviews: [],
+    breakdown: [
+      { stars: 5, count: 0 },
+      { stars: 4, count: 0 },
+      { stars: 3, count: 0 },
+      { stars: 2, count: 0 },
+      { stars: 1, count: 0 },
+    ],
+  };
+}

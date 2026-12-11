@@ -10,26 +10,36 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { SvgProps } from 'react-native-svg';
-
-import { AuthColors, ColorMode, fonts } from '../theme';
+import { useTranslation } from 'react-i18next';
+import { getDirectionStyle } from '../i18n';
+import { fonts } from '../theme';
+import LanguageToggle from './LanguageToggle';
 import WavesLight from '../assets/auth/waves-light.svg';
 import WavesDark from '../assets/auth/waves-dark.svg';
-
 const FRAME_W = 390;
 // "BG" component: 1174.593 x 409.414 wave group at (-252, 607) in an 844pt frame,
 // i.e. it overflows the frame bottom by 172.414pt.
-const WAVES = { width: 1174.593, height: 409.414, left: -252, bottom: -172.414 };
-
-type Props = {
-  mode: ColorMode;
-  colors: AuthColors;
-  Logo: React.FC<SvgProps>;
-  title: string;
-  subtitle: string;
-  children: React.ReactNode;
+const WAVES = {
+  width: 1174.593,
+  height: 409.414,
+  left: -252,
+  bottom: -172.414,
 };
-
+export function AuthWaves({ mode }) {
+  const { width } = useWindowDimensions();
+  const scale = width / FRAME_W;
+  const Waves = mode === 'dark' ? WavesDark : WavesLight;
+  return (
+    <Waves
+      width={WAVES.width * scale}
+      height={WAVES.height * scale}
+      style={[
+        styles.waves,
+        { left: WAVES.left * scale, bottom: WAVES.bottom * scale },
+      ]}
+    />
+  );
+}
 export default function AuthLayout({
   mode,
   colors,
@@ -37,29 +47,27 @@ export default function AuthLayout({
   title,
   subtitle,
   children,
-}: Props) {
-  const { width } = useWindowDimensions();
+}) {
   const insets = useSafeAreaInsets();
-  const scale = width / FRAME_W;
-  const Waves = mode === 'dark' ? WavesDark : WavesLight;
-
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language === 'ar';
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <View
+      style={[
+        styles.container,
+        getDirectionStyle(isRtl),
+        { backgroundColor: colors.background },
+      ]}
+    >
       <StatusBar
         barStyle={mode === 'dark' ? 'light-content' : 'dark-content'}
       />
-      <Waves
-        width={WAVES.width * scale}
-        height={WAVES.height * scale}
-        style={[
-          styles.waves,
-          { left: WAVES.left * scale, bottom: WAVES.bottom * scale },
-        ]}
-      />
+      <AuthWaves mode={mode} />
 
       <KeyboardAvoidingView
         style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <ScrollView
           contentContainerStyle={[
             styles.content,
@@ -70,8 +78,16 @@ export default function AuthLayout({
             },
           ]}
           keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}>
-          <Logo width={143} height={52.5306} accessibilityLabel="Sawi" />
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.topRow}>
+            <Logo
+              width={143}
+              height={52.5306}
+              accessibilityLabel={t('common.sawi')}
+            />
+            <LanguageToggle mode={mode} colors={colors} />
+          </View>
 
           <View style={styles.header}>
             <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
@@ -86,7 +102,6 @@ export default function AuthLayout({
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -101,6 +116,12 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     paddingHorizontal: 16,
+  },
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
   },
   header: {
     marginTop: 25.5,
